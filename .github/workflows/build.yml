@@ -1,4 +1,4 @@
-name: Build Zionn APK
+name: Build Pro Player APK
 
 on:
   push:
@@ -13,7 +13,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Unzip Project
-        run: unzip -o Zionn-Player-v3.0-MX-Replica-Android.zip
+        run: unzip -o ProPlayer.zip
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -24,14 +24,14 @@ jobs:
       - name: Set up Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.9'
+          gradle-version: '8.5'
 
       - name: Build Debug APK
-        working-directory: ZionnPlayer
+        working-directory: ProPlayer
         run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Zionn-Player-v3-APK
-          path: ZionnPlayer/app/build/outputs/apk/debug/app-debug.apk
+          name: ProPlayer-debug-apk
+          path: ProPlayer/app/build/outputs/apk/debug/app-debug.apk
